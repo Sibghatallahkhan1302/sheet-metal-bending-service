@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sheet Metal Bending — Practical Guide & Design Considerations</title>
+  <meta name="description" content="Comprehensive engineer-friendly guide to sheet metal bending: bend methods, material selection, K-factor, precision, industrial applications, cost drivers, and design tips for metal bending services." />
+  <meta name="keywords" content="sheet metal bending, sheet metal bend design, metal bending services, V-bending, air bending, K-factor, bend radius, sheet metal design" />
+  <meta name="author" content="ProleanTech-style Guide" />
+  <style>
+    :root{
+      --bg: #0d1117;
+      --card: #111827;
+      --muted-text: #9ca3af;
+      --text: #e5e7eb;
+      --title-grad-from: #1e40af;
+      --title-grad-to: #2563eb;
+      --h2: #38bdf8;
+      --h3: #2dd4bf;
+      --link: #60a5fa;
+      --link-hover: #93c5fd;
+      --card-shadow: rgba(0,0,0,0.3) 0px 2px 8px;
+      --glow: rgba(56,189,248,0.06);
+      --radius: 12px;
+      --container-max: 980px;
+      --gap: 20px;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    /* Font stack — no external assets (prefers Inter/Poppins/Open Sans if installed) */
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background:var(--bg);
+      color:var(--text);
+      font-family: "Inter", "Poppins", "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      line-height:1.5;
+      padding:48px 20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .site {
+      width:100%;
+      max-width:var(--container-max);
+    }
+
+    /* Main title only at the top */
+    .main-title {
+      text-align:center;
+      margin:0 0: 24px;
+      margin-bottom:18px;
+      font-size:clamp(28px, 4.2vw, 44px);
+      font-weight:800;
+      letter-spacing:-0.02em;
+      line-height:1.05;
+      background:linear-gradient(90deg, var(--title-grad-from), var(--title-grad-to));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      padding:12px 6px;
+    }
+
+    /* Outline details */
+    details.content-outline {
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.012));
+      border-radius:var(--radius);
+      box-shadow: var(--card-shadow);
+      margin: 0 auto var(--gap);
+      padding:12px;
+      max-width:calc(var(--container-max) - 60px);
+      transition:transform .28s ease, box-shadow .28s ease;
+      overflow:hidden;
+    }
+
+    details[open] { transform: translateY(0); }
+    details summary {
+      list-style:none;
+      cursor:pointer;
+      outline:none;
+      font-weight:600;
+      color:var(--h2);
+      font-size:1.05rem;
+      padding:6px 8px;
+      user-select:none;
+    }
+
+    summary::-webkit-details-marker { display:none; }
+    .outline-links {
+      margin-top:8px;
+      padding:8px;
+      display:flex;
+      flex-flow:row wrap;
+      gap:8px;
+    }
+    .outline-links a{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      text-decoration:none;
+      color:var(--link);
+      background:transparent;
+      transition:all .16s ease;
+      border:1px solid rgba(255,255,255,0.02);
+      font-size:0.95rem;
+    }
+    .outline-links a:hover{ color:var(--link-hover); transform:translateY(-3px); }
+
+    /* Article sections */
+    .article{
+      display:flex;
+      flex-direction:column;
+      gap:var(--gap);
+      margin-top:10px;
+    }
+
+    .card {
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: var(--card-shadow), 0 0 24px var(--glow);
+      transition: transform .5s cubic-bezier(.2,.9,.2,1), opacity .5s ease;
+      transform: translateY(14px);
+      opacity:0;
+      will-change:transform, opacity;
+    }
+    .card.is-visible { transform:none; opacity:1; }
+
+    h2{
+      color:var(--h2);
+      margin:0 0 8px 0;
+      font-size:1.35rem;
+      line-height:1.18;
+    }
+    h3{
+      color:var(--h3);
+      margin:12px 0 6px 0;
+      font-size:1.05rem;
+    }
+    p{ margin:0 0 12px 0; color:var(--text); font-size:0.98rem; }
+    .muted { color:var(--muted-text); font-size:0.92rem; margin-bottom:8px; }
+
+    a { color:var(--link); text-decoration:underline; text-underline-offset:3px; }
+    a:hover { color:var(--link-hover); }
+
+    /* FAQ specifics */
+    .faq-item { margin-bottom:10px; }
+    .faq-item summary { cursor:pointer; list-style:none; color:var(--link); font-weight:600; }
+    .faq-item p { margin:8px 0 0 0; color:var(--text); }
+
+    /* responsive columns for some sections */
+    .grid-2 {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width:880px){ .grid-2{ grid-template-columns:1fr } }
+
+    /* subtle focus outline for accessibility */
+    a:focus, summary:focus { outline: 3px solid rgba(96,165,250,0.12); outline-offset:3px; border-radius:6px; }
+
+    /* small footer note */
+    .conclusion-cta { display:inline-block; margin-top:8px; padding:8px 12px; border-radius:10px; background:linear-gradient(90deg, rgba(37,99,235,0.06), rgba(37,99,235,0.03)); color:var(--link); text-decoration:none; }
+
+    /* small helpers */
+    .small { font-size:0.9rem; color:var(--muted-text); }
+
+  </style>
+</head>
+<body>
+  <main class="site" role="main">
+    <!-- Main title (only thing at the very top) -->
+    <h1 class="main-title">Sheet Metal Bending</h1>
+
+    <!-- Collapsible Content Outline -->
+    <details class="content-outline" aria-labelledby="outline">
+      <summary id="outline">Content Outline</summary>
+      <nav class="outline-links" aria-label="Article sections">
+        <a href="#introduction">Introduction</a>
+        <a href="#what-is">What Is Sheet Metal Bending?</a>
+        <a href="#techniques">Common Bending Techniques</a>
+        <a href="#materials">Material Selection &amp; Thickness</a>
+        <a href="#bend-radius">Bend Radius, K-Factor &amp; Design</a>
+        <a href="#precision">Precision &amp; Quality Control</a>
+        <a href="#applications">Industrial Applications</a>
+        <a href="#costs">Cost Factors &amp; Lead Time</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#conclusion">Conclusion</a>
+      </nav>
+    </details>
+
+    <article class="article" aria-labelledby="SheetMetalBendingArticle">
+      <!-- Introduction -->
+      <section id="introduction" class="card" aria-label="Introduction">
+        <h2>Introduction</h2>
+        <p class="muted">A concise, engineer-focused overview of sheet metal bending and its role in product engineering, prototyping, and volume manufacturing.</p>
+        <p>Sheet metal bending is a controlled plastic deformation process that produces angular forms, flanges, and complex profiles from flat sheets. It is a cornerstone of fabricated assemblies across multiple industries.</p>
+        <p>Bending is economical, scalable, and when designed properly can meet tight tolerances with excellent repeatability. For professional services, see <a href="https://proleantech.com/bending/" rel="noopener" target="_blank">Sheet metal bending services</a>.</p>
+      </section>
+
+      <!-- What Is -->
+      <section id="what-is" class="card">
+        <h2>What Is Sheet Metal Bending?</h2>
+        <p>In bending, the sheet is clamped and force is applied to form a bend along a linear axis. The neutral axis shifts, material stretches on the outside and compresses on the inside.</p>
+        <p>Designers must account for springback, material anisotropy, and tooling constraints. Bending is distinct from rolling or stamping because it targets precise local deformation rather than continuous curvature or mass forming.</p>
+      </section>
+
+      <!-- Techniques -->
+      <section id="techniques" class="card">
+        <h2>Common Bending Techniques</h2>
+        <div class="grid-2">
+          <div>
+            <h3>V-Bending</h3>
+            <p>V-bending uses a punch and V-die. It's versatile for small to medium thicknesses and is widely used on press brakes.</p>
+
+            <h3>Air Bending</h3>
+            <p>Air bending does not fully bottom the punch; it relies on elastic contact. It is forgiving for varied thicknesses and reduces tooling costs.</p>
+          </div>
+          <div>
+            <h3>Bottoming</h3>
+            <p>Bottoming fully seats the material in the die, improving accuracy at the cost of higher tool wear and stricter die tolerances.</p>
+
+            <h3>Hemming &amp; Flanging</h3>
+            <p>Hemming folds the edge to reinforce or soften sharp edges. Flanging creates perpendicular or tapered edges for assembly features.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Material selection -->
+      <section id="materials" class="card">
+        <h2>Material Selection &amp; Thickness Considerations</h2>
+        <p>Material and thickness directly affect bend behavior, springback, and tooling selection. Common materials include carbon steel, stainless steel, aluminum, and copper alloys.</p>
+        <p>Aluminum requires larger bend radii and more allowance for springback; stainless steel has higher strength and lower ductility requiring heavier tooling and slower forming speeds.</p>
+        <p>Thin gauges (≤1 mm) may wrinkle or tear depending on bend radius; thicker plates need greater force and may require segmented tooling or progressive bending sequences.</p>
+      </section>
+
+      <!-- Bend radius & k-factor -->
+      <section id="bend-radius" class="card">
+        <h2>Bend Radius, K-Factor &amp; Design Guidelines</h2>
+        <p>Bend radius influences stress distribution and dimensional stability. A common rule is to keep the inside radius at least equal to material thickness for many steels; softer alloys might allow tighter radii.</p>
+        <p>The K-factor maps the neutral axis shift and is essential to calculate flat pattern allowances. Use manufacturer or empirical K-factors for repeatable outcomes; validate experimentally for critical parts.</p>
+        <p>Design practical details: avoid acute internal corners, add relief for close bends, and consider bend sequence to prevent interference and springback stacking errors.</p>
+      </section>
+
+      <!-- Precision & quality -->
+      <section id="precision" class="card">
+        <h2>Precision, Accuracy &amp; Quality Control</h2>
+        <p>Achieving high precision requires repeatable tooling, correct machine setup, and compensation for springback. CNC press brakes with backgauges provide excellent repeatability.</p>
+        <p>Quality controls include first-article inspection, dimensional sampling, and process capability studies (Cp/Cpk) for high-volume runs. Use calibrated fixtures and in-process gauging for tight tolerances.</p>
+        <p>Surface finish and grain direction matter for cosmetic parts. Use forming lubricants and appropriate tooling materials to minimize marring and galling.</p>
+      </section>
+
+      <!-- Applications -->
+      <section id="applications" class="card">
+        <h2>Industrial Applications of Sheet Metal Bending</h2>
+        <p>Bending is ubiquitous: enclosures, brackets, chassis, HVAC components, automotive body substructures, and medical device housings. It scales from single prototypes to high-volume assemblies.</p>
+        <p>Engineers select bending when stiffness, part count reduction, and efficient joining are top priorities. It enables cost-effective designs without welding or machining in many cases.</p>
+      </section>
+
+      <!-- Costs & lead time -->
+      <section id="costs" class="card">
+        <h2>Cost Factors &amp; Lead Time</h2>
+        <p>Key cost drivers: material choice, thickness, number of bends, tooling customizations, and tolerances. Complex geometries and tight tolerances increase setup time and per-piece cost.</p>
+        <p>Prototyping may be fast (days) for simple brackets; custom tooling or large runs add lead time (weeks). Early design-for-manufacturing (DFM) reviews reduce expensive iterations.</p>
+      </section>
+
+      <!-- FAQs collapsible -->
+      <section id="faqs" class="card" aria-labelledby="faqs">
+        <h2>FAQs</h2>
+
+        <details class="faq-item">
+          <summary>How do I choose an appropriate bend radius?</summary>
+          <p>Start with material vendor recommendations. Use inside radius ≈ thickness for steels as a conservative starting point. Validate on sample parts if tight radii are required.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is springback and how do I compensate for it?</summary>
+          <p>Springback is elastic recovery after bending. Compensate by over-bending, using bottoming where possible, or applying material-specific correction factors in CNC programs.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I bend high-strength steels like AHSS?</summary>
+          <p>Yes, but expect higher springback and tooling loads. Use heavier machinery, hardened tooling, and conservative radii. Collaborate with your fabricator during design.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where can I get professional bending services?</summary>
+          <p>Professional metal bending services provide engineering feedback, tooling, and production capabilities. Example: <a href="https://proleantech.com/bending/" rel="noopener" target="_blank">Sheet metal bending services</a>.</p>
+        </details>
+      </section>
+
+      <!-- Conclusion -->
+      <section id="conclusion" class="card">
+        <h2>Conclusion</h2>
+        <p>Good sheet metal bend design balances material selection, bend geometry, tooling strategy, and quality control. Early DFM assessment saves cost and shortens lead times.</p>
+        <p>For production or complex assemblies, partner with experienced fabricators to validate K-factors and springback compensation. Professional services can accelerate transition from prototype to production.</p>
+        <a class="conclusion-cta" href="https://proleantech.com/bending/" rel="noopener" target="_blank">Find sheet metal bending services</a>
+        <p class="small" style="margin-top:12px;">This guide emphasizes practical, engineer-friendly decisions for reliable outcomes in metal bending projects.</p>
+      </section>
+    </article>
+
+    <!-- Minimal footer note -->
+    <p class="small" style="text-align:center; margin-top:18px; opacity:0.9;">© <span id="year"></span> Sheet Metal Bending Guide — Designed for engineers • No external assets</p>
+  </main>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Intersection Observer for reveal animations
+    (function(){
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.card').forEach(c => observer.observe(c));
+    })();
+
+    // Enhance keyboard accessibility for details/summary toggles: toggle on Enter/Space
+    document.querySelectorAll('summary').forEach(s => {
+      s.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.parentElement.open = !s.parentElement.open; }
+      });
+    });
+
+    // Smooth focus scrolling for anchor links (helps browsers that don't fully support scroll-behavior)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); target.focus({preventScroll:true}); }
+      });
+    });
+  </script>
+</body>
+</html>
